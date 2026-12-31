@@ -5,8 +5,8 @@
 
 /* ----------------------------------------------------------------------------
    Design tokens: warm paper and near-black ink, with one rust accent kept for
-   small live/interactive signals. Dark mode follows the system setting unless
-   the visitor picked one (html[data-theme]). See ART_DIRECTION.md.
+   small live/interactive signals. Dark unless the visitor picked light
+   (html[data-theme]). See ART_DIRECTION.md.
 ---------------------------------------------------------------------------- */
 :root {
   --background: #f7f6f2;
@@ -19,20 +19,6 @@
   --link-underline: #cfcabd;
   --heading: var(--muted); /* section labels */
   color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --background: #161513;
-    --surface: #1f1d1a;
-    --foreground: #ece9e2;
-    --muted: #a19b8f;
-    --border: #2f2c27;
-    --accent: #fb923c;
-    --accent-foreground: #161513;
-    --link-underline: #57524a;
-    color-scheme: dark;
-  }
 }
 
 :root[data-theme="dark"] {

@@ -158,12 +158,14 @@ function land(p: Pile, at: number, grains: number) {
  */
 export function Snow() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const skyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
     const page = canvas?.parentElement;
-    if (!canvas || !ctx || !page) return;
+    const sky = skyRef.current;
+    if (!canvas || !ctx || !page || !sky) return;
 
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     let w = 0;
@@ -171,7 +173,6 @@ export function Snow() {
     let top = 0; // where the canvas sits on the page
     let flakes: Flake[] = [];
     let piles: Pile[] = [];
-    let snow = "";
     let frame = 0;
     let idle = 0;
     let last = 0;
@@ -180,8 +181,9 @@ export function Snow() {
     // fromX/fromY: where the cursor was at the previous step.
     const mouse = { on: false, x: 0, y: 0, fromX: 0, fromY: 0, vx: 0, vy: 0 };
 
-    const readColor = () => {
-      snow = getComputedStyle(canvas).color;
+    const setSky = (opacity: number, ms: number) => {
+      sky.style.transitionDuration = `${ms}ms`;
+      sky.style.opacity = `${opacity}`;
     };
 
     const stop = () => {
@@ -190,6 +192,7 @@ export function Snow() {
       flakes = [];
       piles = [];
       ctx.clearRect(0, 0, w, h);
+      setSky(0, 500);
     };
 
     const waitForIdle = () => {
@@ -209,7 +212,7 @@ export function Snow() {
       canvas!.height = Math.round(h * dpr);
       canvas!.style.cssText = `top:${top}px;width:100%;height:${h}px`;
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
-      readColor();
+      setSky(1, 6000);
       piles = findWords(page!, w, h);
       const count = clamp(Math.round((w * h) / 3000), 120, 450);
       flakes = Array.from({ length: count }, () => newFlake(w, h, -5 - Math.random() * h));
@@ -221,7 +224,10 @@ export function Snow() {
     }
 
     const active = () => {
-      if (frame && !back) back = 1;
+      if (frame && !back) {
+        back = 1;
+        setSky(0, MELT_STEPS * STEP_MS);
+      }
       waitForIdle();
     };
 
@@ -356,7 +362,7 @@ export function Snow() {
       if (!left) return stop();
 
       ctx!.clearRect(0, 0, w, h);
-      ctx!.fillStyle = snow;
+      ctx!.fillStyle = "#fff";
       ctx!.globalAlpha = Math.min(1, left * 2);
       for (const p of piles) {
         const n = p.tops.length;
@@ -394,10 +400,8 @@ export function Snow() {
       stop();
       waitForIdle();
     });
-    const themes = new MutationObserver(readColor);
     sizes.observe(page);
     sizes.observe(document.documentElement);
-    themes.observe(document.documentElement, { attributeFilter: ["data-theme"] });
     waitForIdle();
     const passive = { passive: true };
     window.addEventListener("pointermove", onMove, passive);
@@ -412,7 +416,6 @@ export function Snow() {
       stop();
       clearTimeout(idle);
       sizes.disconnect();
-      themes.disconnect();
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", active);
       window.removeEventListener("scroll", active);
@@ -424,12 +427,15 @@ export function Snow() {
     };
   }, []);
 
-  // White wouldn't show on the light page, so there it's the blue-gray of snow in shade.
   return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden
-      className="pointer-events-none absolute left-0 top-0 z-10 h-0 w-0 text-[#c3ced7] dark:text-white"
-    />
+    <>
+      {/* White snow wouldn't show on the light page, so there the sky turns overcast. */}
+      <div
+        ref={skyRef}
+        aria-hidden
+        className="pointer-events-none fixed inset-0 -z-10 bg-[#c6d1db] opacity-0 transition-opacity ease-linear dark:hidden"
+      />
+      <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute left-0 top-0 z-10 h-0 w-0" />
+    </>
   );
 }

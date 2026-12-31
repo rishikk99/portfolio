@@ -24,13 +24,13 @@ export const metadata: Metadata = {
   },
 };
 
-// Resolve the theme before first paint (saved choice, else the system setting)
-// so there's no flash of the wrong one.
-const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}})();`;
+// Dark unless the visitor picked light. Applied before first paint, so there's
+// no flash of the wrong one.
+const themeScript = `try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${jbmono.variable} h-full`} suppressHydrationWarning>
+    <html lang="en" data-theme="dark" className={`${geist.variable} ${jbmono.variable} h-full`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

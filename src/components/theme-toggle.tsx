@@ -5,28 +5,12 @@ import { useSyncExternalStore } from "react";
 type Theme = "light" | "dark";
 
 // The theme script in layout.tsx sets html[data-theme] before first paint:
-// the visitor's saved choice, else the system setting.
+// the visitor's saved choice, else dark.
 const read = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
 function subscribe(cb: () => void) {
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
-  // With no saved choice, follow the system setting as it changes.
-  const onSystem = () => {
-    let saved: string | null = null;
-    try {
-      saved = localStorage.getItem("theme");
-    } catch {}
-    if (!saved) {
-      document.documentElement.dataset.theme = media.matches ? "dark" : "light";
-      cb();
-    }
-  };
-  media.addEventListener("change", onSystem);
   window.addEventListener("theme:change", cb);
-  return () => {
-    media.removeEventListener("change", onSystem);
-    window.removeEventListener("theme:change", cb);
-  };
+  return () => window.removeEventListener("theme:change", cb);
 }
 
 export function setTheme(theme: Theme) {
@@ -38,7 +22,7 @@ export function setTheme(theme: Theme) {
 }
 
 export function ThemeToggle() {
-  const theme = useSyncExternalStore(subscribe, read, () => "light" as Theme);
+  const theme = useSyncExternalStore(subscribe, read, () => "dark" as Theme);
   const next = theme === "dark" ? "light" : "dark";
   return (
     <button
