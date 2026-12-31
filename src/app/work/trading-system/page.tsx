@@ -66,7 +66,7 @@ export default function TradingSystem() {
       <p className="mt-8">
         This is a profitable real-time trading system. It watches live public sources, works out what a change means, and places orders on Kalshi, a regulated
         prediction market exchange. Other bots watch the same sources, so arriving a few hundredths of a second later
-        often means getting nothing. It trades my own money, so a duplicate order or a bad restart costs me directly.
+        often means getting nothing. It trades my own money.
       </p>
       <p className="mt-4 text-muted">This page covers the engineering. The markets and strategy are left out on purpose.</p>
 
