@@ -26,6 +26,8 @@ export const site = {
     "On my own, I run a profitable real-time trading system in Python and Go that has filled more than 2,600 real-money orders.",
     "I build most of my side projects to make my life easier. I lift, so I built a way to talk to my workout app in plain English. I follow an online community that posts thousands of messages a day, so I built a multi-agent workflow that turns it all into a knowledge base I can ask questions to. I also made a daily quiz game about what America was paying attention to that day.",
   ],
+  // The first match of `text` in the intro becomes a link.
+  aboutLink: { text: "daily quiz game", href: "https://daily.rishikk.com" },
 
   education: {
     school: "The University of Texas at Dallas",
@@ -53,15 +55,15 @@ export const site = {
       name: "Document extraction with LLMs",
       oneLiner: "Arkansas Blue Cross and Blue Shield",
       description:
-        "Two services that read faxes so people don't have to. One is in production and lists the requested medications on urgent pharmacy faxes. The other is an API that pulls dozens of fields from prior authorization forms, and I've demoed it live to leadership.",
+        "Two services that read faxes so people don't have to. One is in production: it separates urgent faxes from non-urgent ones so they get routed differently, and lists the requested medications on urgent pharmacy faxes. The other is an API that pulls 66 fields from prior authorization forms, and I've demoed it live to leadership.",
       details: [
         "97% of urgent faxes reach the pharmacy team with requested medications already listed",
-        "Found jobs reporting success with every field blank, and made full and partial failures visible to the caller",
         "Cut the cost per page by about 90% by switching models, after checking results by hand on dozens of forms",
+        "Processes thousands of faxes each month",
       ],
       tech: ["Python", "Flask", "Databricks", "PostgreSQL", "Vision LLMs"],
       href: "",
-      more: null,
+      more: { label: "See a mockup of the fax routing", href: "/work/fax-routing" },
       live: false,
     },
     {

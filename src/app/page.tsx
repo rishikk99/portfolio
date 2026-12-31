@@ -23,6 +23,19 @@ function Section({ id, title, children }: { id: string; title: string; children:
   );
 }
 
+/** An intro paragraph, with site.aboutLink's text linked if it's in this one. */
+function Intro({ text }: { text: string }) {
+  const [before, after] = text.split(site.aboutLink.text);
+  if (after === undefined) return <p>{text}</p>;
+  return (
+    <p>
+      {before}
+      <a className="text-link" href={site.aboutLink.href}>{site.aboutLink.text}</a>
+      {after}
+    </p>
+  );
+}
+
 export default function Home() {
   return (
     <div className="mx-auto max-w-[920px] px-5 lg:grid lg:grid-cols-[11rem_1fr] lg:gap-14">
@@ -36,7 +49,7 @@ export default function Home() {
             <div className="flex items-center gap-4">
               <LogoMark size={56} />
               <div>
-                <h1 className="text-3xl font-semibold tracking-[-0.01em]">{site.name}</h1>
+                <h1 className="text-2xl font-semibold min-[375px]:text-3xl tracking-[-0.01em]">{site.name}</h1>
                 <p className="mt-1 text-muted">{site.role}</p>
               </div>
             </div>
@@ -45,7 +58,7 @@ export default function Home() {
 
           <div className="mt-8 space-y-4">
             {site.about.map((p, i) => (
-              <p key={i}>{p}</p>
+              <Intro key={i} text={p} />
             ))}
           </div>
 

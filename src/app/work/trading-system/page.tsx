@@ -69,9 +69,9 @@ export default function TradingSystem() {
         often means getting nothing. It trades my own money.
       </p>
 
-      <dl className="mt-10 grid grid-cols-1 gap-x-8 gap-y-5 border-y py-6 sm:grid-cols-2">
+      <dl className="mt-10 grid grid-cols-2 gap-x-5 gap-y-5 border-y py-6 sm:gap-x-8">
         {RESULTS.map((r) => (
-          <div key={r.label} className="flex flex-col-reverse">
+          <div key={r.label} className="flex flex-col-reverse justify-end">
             <dt className="text-sm text-muted">{r.label}</dt>
             <dd className="text-2xl font-semibold tabular-nums">{r.value}</dd>
           </div>

@@ -3,25 +3,28 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "ocr": "node scripts/copy-ocr.mjs",
+    "dev": "npm run ocr && next dev",
+    "build": "npm run ocr && next build",
     "start": "next start",
     "lint": "eslint",
     "build:resume": "node scripts/build-resume.mjs",
     "db:migrate": "wrangler d1 migrations apply rishikk-site --remote",
     "form:reopen": "wrangler d1 execute rishikk-site --remote --command \"DELETE FROM lockouts\"",
     "typecheck:worker": "tsc -p worker",
-    "deploy": "next build && wrangler deploy",
-    "preview": "next build && wrangler dev"
+    "deploy": "npm run build && wrangler deploy",
+    "preview": "npm run build && wrangler dev"
   },
   "dependencies": {
     "next": "16.5.3",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "tesseract.js": "^7.0.0"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261006.1",
     "@tailwindcss/postcss": "^4",
+    "@tesseract.js-data/eng": "^1.0.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

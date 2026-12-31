@@ -10,6 +10,8 @@ A plain, one-column page: a short intro, selected work, experience, education. A
   endpoint can't be reached, the card doesn't render.
 - **Case studies** live under `/work`. The first covers my
   [trading system](src/app/work/trading-system/page.tsx): engineering only, no strategy or returns.
+- **Fax routing mockup** at [`/work/fax-routing`](src/app/work/fax-routing/page.tsx): made-up faxes read in the browser
+  with Tesseract. It contains no code, forms or data from my job. `npm run ocr` copies Tesseract's files into `public/ocr`.
 - **Light and dark mode:** follows the device setting; the sun/moon button overrides it and is remembered.
 - **Section list:** on wide screens, a list of sections on the left marks the one you're reading.
 - **404 page:** a small canvas runner game, also at `/play`.

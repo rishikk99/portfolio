@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { RunnerGame } from "@/components/runner-game";
 
-export const metadata: Metadata = { title: "Play — hidden game" };
+export const metadata: Metadata = { title: "Block Runner | Rishik Kanchanapally" };
 
 export default function PlayPage() {
   return (

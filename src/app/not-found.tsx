@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { RunnerGame } from "@/components/runner-game";
+
+export const metadata: Metadata = { title: "Page not found | Rishik Kanchanapally" };
 
 export default function NotFound() {
   return (

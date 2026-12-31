@@ -204,9 +204,9 @@ export function RunnerGame() {
             <p className="font-display text-lg font-semibold text-foreground">
               {phase === "ready" ? "Press Space / Tap to jump" : "Game over"}
             </p>
-            <p className="font-mono text-xs text-muted">
-              {phase === "ready" ? "an endless runner, hidden where a 404 should be" : `you scored ${score} — Space / tap to retry`}
-            </p>
+            {phase !== "ready" && (
+              <p className="font-mono text-xs text-muted">You scored {score}. Space / tap to retry</p>
+            )}
           </div>
         )}
       </div>
