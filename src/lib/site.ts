@@ -4,15 +4,14 @@
  */
 export const site = {
   name: "Rishik Kanchanapally",
-  role: "Backend engineer",
-  location: "Dallas, TX",
+  role: "Backend engineer for AI products",
   // Used for search results and link previews.
-  tagline: "Backend engineer in Dallas. APIs, data pipelines, and tools I actually use.",
+  tagline: "LLM document services and low-latency, real-time systems.",
   intro:
-    "Software engineer in Dallas with an M.S. in Computer Science from UT Dallas. AI developer at Arkansas Blue Cross; backend work and tools I actually use.",
+    "Backend engineer for AI products. I own LLM services end to end at Blue Cross Blue Shield and run a profitable real-time trading system of my own in Python and Go.",
   email: "rishik.kanchanapally@gmail.com",
-  // Hidden until the résumé is updated; set back to "/resume.pdf" (and LAUNCHED in worker/index.ts).
-  resumeUrl: "" as string,
+  // Built from scripts/resume.html with `npm run build:resume`.
+  resumeUrl: "/resume.pdf" as string,
   // Set this to the deployed domain (e.g. "https://rishikk.com") so social
   // shares get absolute URLs; empty is fine during local dev.
   url: "https://rishikk.com" as string,
@@ -23,48 +22,82 @@ export const site = {
   },
 
   about: [
-    "I'm a software engineer in Dallas. I finished my M.S. in Computer Science at UT Dallas this year, and I like backend work. At Arkansas Blue Cross I'm an AI developer, building services that read documents with LLMs so people don't have to.",
-    "Outside work I go to the gym and build tools for myself, like a way to ask Claude about my workouts.",
+    "I'm an AI developer at Blue Cross Blue Shield, where I led the move of our internal apps to Postgres. I also design, build and own multiple LLM systems that turn medical faxes into structured data.",
+    "On my own, I run a profitable real-time trading system in Python and Go that has filled more than 2,600 real-money orders.",
+    "I build most of my side projects to make my life easier. I lift, so I built a way to talk to my workout app in plain English. I follow an online community that posts thousands of messages a day, so I built a multi-agent workflow that turns it all into a knowledge base I can ask questions to. I also made a daily quiz game about what America was paying attention to that day.",
   ],
 
   education: {
-    degree: "M.S. & B.S. Computer Science",
     school: "The University of Texas at Dallas",
-    note: "National Merit Scholar · CS² Honors",
-  },
-
-  // The lead project. `liveUrl` feeds the "live from the connector" card.
-  featured: {
-    name: "hevy-mcp",
-    oneLiner: "A Claude connector for my workout app",
-    description:
-      "I log every workout in Hevy. hevy-mcp lets me ask Claude about them from my phone (volume per muscle, PRs, what I did last week) and have it build routines straight into the app.",
-    details: [
-      "Runs on Cloudflare Workers for $0 a month, with an hourly sync into SQLite",
-      "Its own OAuth 2.1 sign-in, so only I can use it",
-      "Numbers match Hevy's own to the gram; 351 tests",
+    degrees: [
+      {
+        name: "M.S. Computer Science",
+        date: "May 2026",
+        details: [
+          "Concentration in Intelligent Systems",
+          "Relevant coursework: Machine Learning, Artificial Intelligence, Natural Language Processing, Virtual Reality, Quantum Computing",
+        ],
+      },
+      {
+        name: "B.S. Computer Science",
+        date: "May 2025",
+        details: ["National Merit Scholar", "CS² Honors, a program with about 35 graduates a year"],
+      },
     ],
-    tech: ["TypeScript", "Python", "Cloudflare Workers", "SQLite", "OAuth"],
-    code: "https://github.com/rishikk99/hevy-mcp",
-    liveUrl: "https://hevy.rishikk.com/public/last-workout",
   },
 
-  // `demo` opens an in-page demo (src/components/demos/). Demos are small
-  // browser rebuilds of the technique, not the original project.
-  projects: [
+  // Shown in order. `href` links the title, `more` adds a link under the text,
+  // and `live` shows the last-workout card (src/components/last-workout.tsx).
+  work: [
     {
-      name: "Deepfake detector",
-      description: "Flags deepfakes from a single reference photo of the person. 84% accuracy, under 3 seconds per item.",
-      tech: ["PyTorch", "OpenCV"],
-      demo: "",
+      name: "Document extraction with LLMs",
+      oneLiner: "Arkansas Blue Cross and Blue Shield",
+      description:
+        "Two services that read faxes so people don't have to. One is in production and lists the requested medications on urgent pharmacy faxes. The other is an API that pulls dozens of fields from prior authorization forms, and I've demoed it live to leadership.",
+      details: [
+        "97% of urgent faxes reach the pharmacy team with requested medications already listed",
+        "Found jobs reporting success with every field blank, and made full and partial failures visible to the caller",
+        "Cut the cost per page by about 90% by switching models, after checking results by hand on dozens of forms",
+      ],
+      tech: ["Python", "Flask", "Databricks", "PostgreSQL", "Vision LLMs"],
+      href: "",
+      more: null,
+      live: false,
     },
     {
-      name: "Tweet sentiment analysis",
-      description: "Sorted 30,000 tweets by sentiment and flagged bot-driven activity.",
-      tech: ["Python", "Tableau"],
-      demo: "sentiment",
+      name: "Real-time trading system",
+      oneLiner: "Python and Go on AWS, trading on Kalshi with real money",
+      description:
+        "A profitable system that watches live sources, decides, and places orders in milliseconds. Two servers send the same order, and the exchange only accepts one of them.",
+      details: [
+        "First to trade in 24 of 29 measured races against other bots",
+        "Order latency cut from 948 ms on a cold connection to 65 ms by keeping connections warm",
+        "99.8% uptime over a five-week measurement",
+      ],
+      tech: ["Python", "Go", "AWS", "WebSockets", "systemd"],
+      href: "/work/trading-system",
+      more: { label: "Read the case study", href: "/work/trading-system" },
+      live: false,
+    },
+    {
+      name: "hevy-mcp",
+      oneLiner: "Plain English for my favorite workout app, open source",
+      description:
+        "Connects the Hevy workout app to Claude. I describe the routine I want and it appears in the app, or I ask how my lifts, volume and PRs have changed over time.",
+      details: [
+        "Runs on Cloudflare Workers for $0 a month, with an hourly sync into SQLite",
+        "Its own OAuth 2.1 sign-in, so only I can use it",
+        "Numbers match Hevy's own to the gram; 351 tests",
+      ],
+      tech: ["TypeScript", "Python", "Cloudflare Workers", "SQLite", "OAuth"],
+      href: "https://github.com/rishikk99/hevy-mcp",
+      more: { label: "Code on GitHub", href: "https://github.com/rishikk99/hevy-mcp" },
+      live: true,
     },
   ],
+
+  // Feeds the "live from the connector" card.
+  lastWorkoutUrl: "https://hevy.rishikk.com/public/last-workout",
 
   // One entry per company; roles newest first.
   experience: [
@@ -74,12 +107,12 @@ export const site = {
         {
           title: "AI Developer",
           period: "Jul 2026 – present",
-          summary: "Building Python services that use LLMs to read incoming documents and pull out the information people used to type in by hand.",
+          summary: "Beyond the document services above, I led the move of our internal apps from Delta tables to Postgres, which cut cold loads on our AI assistant from up to 10 seconds to about 2. I built an admin screen that lets analysts change what gets extracted and switch models without touching code. I also build agents in Microsoft Foundry and Copilot Studio, and migrated a Java application from WebSphere to Spring Boot.",
         },
         {
-          title: "Software Engineer, part-time",
+          title: "Developer Associate",
           period: "Aug 2024 – Dec 2024",
-          summary: "",
+          summary: "Trained an NLP and OCR model to read handwritten fields on prior authorization forms, so less had to be typed in by hand.",
         },
         {
           title: "Software Engineering Intern",
@@ -92,9 +125,9 @@ export const site = {
       company: "Paycom",
       roles: [
         {
-          title: "Software Development Engineer",
+          title: "Software Development Engineer Intern",
           period: "May 2025 – Aug 2025",
-          summary: "Built Selenium regression tests in C# for payroll workflows, containerized with Docker.",
+          summary: "Built C# tooling that ran payroll workflows end to end through internal REST APIs, packaged in Docker, and a shared utility library other teams used. Also caught a schema mismatch in a database migration before it was released.",
         },
       ],
     },
@@ -102,7 +135,7 @@ export const site = {
       company: "Apothewell",
       roles: [
         {
-          title: "Full-Stack Engineer",
+          title: "Full-Stack Engineer Intern",
           period: "May 2021 – Apr 2022",
           summary: "Built and deployed a Flask web app on Linux with dynamic forms and email-based workflows.",
         },

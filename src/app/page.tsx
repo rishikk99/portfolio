@@ -1,6 +1,6 @@
+import Link from "next/link";
 import { site } from "@/lib/site";
 import { LastWorkout } from "@/components/last-workout";
-import { DemoToggle } from "@/components/demo-toggle";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SideNav } from "@/components/side-nav";
 import { LogoMark } from "@/components/logo-mark";
@@ -8,7 +8,7 @@ import { ContactForm } from "@/components/contact-form";
 
 const SECTIONS = [
   { id: "about", label: "About" },
-  { id: "projects", label: "Projects" },
+  { id: "work", label: "Selected work" },
   { id: "experience", label: "Experience" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
@@ -24,7 +24,6 @@ function Section({ id, title, children }: { id: string; title: string; children:
 }
 
 export default function Home() {
-  const f = site.featured;
   return (
     <div className="mx-auto max-w-[920px] px-5 lg:grid lg:grid-cols-[11rem_1fr] lg:gap-14">
       <aside className="hidden pt-20 lg:block">
@@ -38,9 +37,7 @@ export default function Home() {
               <LogoMark size={56} />
               <div>
                 <h1 className="text-3xl font-semibold tracking-[-0.01em]">{site.name}</h1>
-                <p className="mt-1 text-muted">
-                  {site.role} in {site.location}
-                </p>
+                <p className="mt-1 text-muted">{site.role}</p>
               </div>
             </div>
             <ThemeToggle />
@@ -67,33 +64,31 @@ export default function Home() {
           </p>
         </div>
 
-        <Section id="projects" title="Projects">
-          <article>
-            <h3 className="text-title text-xl font-semibold">
-              <a className="text-link" href={f.code}>{f.name}</a>
-            </h3>
-            <p className="text-muted">{f.oneLiner}</p>
-            <p className="mt-3">{f.description}</p>
-            <ul className="mt-3 list-disc space-y-1 pl-5 marker:text-muted">
-              {f.details.map((d) => (
-                <li key={d}>{d}</li>
-              ))}
-            </ul>
-            <LastWorkout />
-            <p className="mt-3 text-sm text-muted">{f.tech.join(" · ")}</p>
-          </article>
-
-          <div className="mt-12 space-y-8">
-            {site.projects.map((p) => (
-              <article key={p.name}>
-                <h3 className="text-title font-semibold">{p.name}</h3>
-                <p>{p.description}</p>
-                <p className="text-sm text-muted">{p.tech.join(" · ")}</p>
-                {p.demo && (
-                  <div className="mt-1">
-                    <DemoToggle id={p.demo} />
-                  </div>
+        <Section id="work" title="Selected work">
+          <div className="space-y-12">
+            {site.work.map((w) => (
+              <article key={w.name}>
+                <h3 className="text-title text-xl font-semibold">
+                  {w.href ? (
+                    <Link className="text-link" href={w.href}>{w.name}</Link>
+                  ) : (
+                    w.name
+                  )}
+                </h3>
+                <p className="text-muted">{w.oneLiner}</p>
+                <p className="mt-3">{w.description}</p>
+                <ul className="mt-3 list-disc space-y-1 pl-5 marker:text-muted">
+                  {w.details.map((d) => (
+                    <li key={d}>{d}</li>
+                  ))}
+                </ul>
+                {w.live && <LastWorkout />}
+                {w.more && (
+                  <p className="mt-3">
+                    <Link className="text-link" href={w.more.href}>{w.more.label}</Link>
+                  </p>
                 )}
+                <p className="mt-3 text-sm text-muted">{w.tech.join(" · ")}</p>
               </article>
             ))}
           </div>
@@ -122,8 +117,19 @@ export default function Home() {
 
         <Section id="education" title="Education">
           <p className="text-title font-semibold">{site.education.school}</p>
-          <p>{site.education.degree}</p>
-          <p className="text-muted">{site.education.note}</p>
+          <ol className="mt-2 space-y-4 border-l pl-4">
+            {site.education.degrees.map((d) => (
+              <li key={d.name}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <span>{d.name}</span>
+                  <span className="text-sm tabular-nums text-muted">{d.date}</span>
+                </div>
+                {d.details.map((line) => (
+                  <p key={line} className="text-muted">{line}</p>
+                ))}
+              </li>
+            ))}
+          </ol>
         </Section>
 
         <Section id="contact" title="Contact">
@@ -138,7 +144,7 @@ export default function Home() {
         </Section>
 
         <footer className="mt-20 border-t pt-4 text-sm text-muted">
-          © {new Date().getFullYear()} {site.name}
+          © {Math.max(2027, new Date().getFullYear())} {site.name}
         </footer>
       </main>
     </div>

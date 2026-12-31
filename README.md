@@ -2,15 +2,14 @@
 
 Personal site. Next.js 16 (App Router), React 19, TypeScript, Tailwind v4.
 
-A plain, one-column page: a short intro, projects, experience, education. A few things worth knowing:
+A plain, one-column page: a short intro, selected work, experience, education. A few things worth knowing:
 
 - **Live workout card.** The hevy-mcp entry shows my most recent workout, fetched in the browser from
   [hevy-mcp](https://github.com/rishikk99/hevy-mcp)'s one public endpoint
   (`/public/last-workout`). It only ever returns a generic label, days ago, sets and minutes. If the
   endpoint can't be reached, the card doesn't render.
-- **Sentiment demo.** A small browser rebuild of the classifier technique (multinomial Naive Bayes
-  with Laplace smoothing and negation marking, trained in the tab on 64 examples). It isn't the
-  original project, and the page says so.
+- **Case studies** live under `/work`. The first covers my
+  [trading system](src/app/work/trading-system/page.tsx): engineering only, no strategy or returns.
 - **Light and dark mode:** follows the device setting; the sun/moon button overrides it and is remembered.
 - **Section list:** on wide screens, a list of sections on the left marks the one you're reading.
 - **404 page:** a small canvas runner game, also at `/play`.

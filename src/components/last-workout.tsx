@@ -18,7 +18,7 @@ export function LastWorkout() {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(site.featured.liveUrl, { signal: controller.signal })
+    fetch(site.lastWorkoutUrl, { signal: controller.signal })
       .then((r) => (r.ok ? r.json() : null))
       .then((d: Summary | null) => d && setData(d))
       .catch(() => {});

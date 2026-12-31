@@ -9,7 +9,7 @@ import { rkDataUri } from "@/lib/rk-svg";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const dynamic = "force-static";
-export const alt = `${site.name} — ${site.role}`;
+export const alt = `${site.name}, ${site.role}`;
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -27,9 +27,6 @@ export default function OpenGraphImage() {
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={rkDataUri()} width={104} height={104} alt="" style={{ marginBottom: 40 }} />
-        <div style={{ display: "flex", color: "#6f6a60", fontSize: 30 }}>
-          {site.location}
-        </div>
         <div
           style={{
             display: "flex",
