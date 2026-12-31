@@ -5,6 +5,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { SideNav } from "@/components/side-nav";
 import { LogoMark } from "@/components/logo-mark";
 import { ContactForm } from "@/components/contact-form";
+import { Snow } from "@/components/snow";
 
 const SECTIONS = [
   { id: "about", label: "About" },
@@ -39,6 +40,7 @@ function Intro({ text }: { text: string }) {
 export default function Home() {
   return (
     <div className="mx-auto max-w-[920px] px-5 lg:grid lg:grid-cols-[11rem_1fr] lg:gap-14">
+      <Snow />
       <aside className="hidden pt-20 lg:block">
         <SideNav items={SECTIONS} />
       </aside>
