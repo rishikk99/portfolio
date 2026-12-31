@@ -22,7 +22,7 @@ export const site = {
   },
 
   about: [
-    "I'm an AI developer at Blue Cross Blue Shield, where I led the move of our internal apps to Postgres. I also design, build and own multiple LLM systems that turn medical faxes into structured data.",
+    "I'm an AI developer at Blue Cross Blue Shield, where I led the move of our team's internal apps to Postgres. I also design, build and own multiple LLM systems that turn medical faxes into structured data.",
     "On my own, I run a profitable real-time trading system in Python and Go that has filled more than 2,600 real-money orders.",
     "I build most of my side projects to make my life easier. I lift, so I built a way to talk to my workout app in plain English. I follow an online community that posts thousands of messages a day, so I built a multi-agent workflow that turns it all into a knowledge base I can ask questions to. I also made a daily quiz game about what America was paying attention to that day.",
   ],
@@ -107,7 +107,7 @@ export const site = {
         {
           title: "AI Developer",
           period: "Jul 2026 – present",
-          summary: "Beyond the document services above, I led the move of our internal apps from Delta tables to Postgres, which cut cold loads on our AI assistant from up to 10 seconds to about 2. I built an admin screen that lets analysts change what gets extracted and switch models without touching code. I also build agents in Microsoft Foundry and Copilot Studio, and migrated a Java application from WebSphere to Spring Boot.",
+          summary: "Beyond the document services above, I led the move of our team's internal apps from Delta tables to Postgres, which cut cold loads on an internal AI assistant from up to 10 seconds to about 2. I built an admin screen that lets analysts change what gets extracted and switch models without touching code. I also build agents in Microsoft Foundry and Copilot Studio, and migrated a Java application from WebSphere to Spring Boot.",
         },
         {
           title: "Developer Associate",
