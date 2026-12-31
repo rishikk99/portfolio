@@ -18,7 +18,7 @@ const RESULTS = [
   { value: "2,600+", label: "real-money orders filled" },
   { value: "8", label: "separate trading automations" },
   { value: "4,000+", label: "markets tracked in real time" },
-  { value: "24 of 29", label: "measured races where it traded first" },
+  { value: "70+ GB", label: "of order book data collected a month" },
   { value: "65 ms", label: "to place an order, down from 948 ms" },
   { value: "99.8%", label: "uptime over a five-week measurement" },
 ];
@@ -68,7 +68,6 @@ export default function TradingSystem() {
         prediction market exchange. Other bots watch the same sources, so arriving a few hundredths of a second later
         often means getting nothing. It trades my own money.
       </p>
-      <p className="mt-4 text-muted">This page covers the engineering. The markets and strategy are left out on purpose.</p>
 
       <dl className="mt-10 grid grid-cols-1 gap-x-8 gap-y-5 border-y py-6 sm:grid-cols-2">
         {RESULTS.map((r) => (
@@ -79,39 +78,44 @@ export default function TradingSystem() {
         ))}
       </dl>
 
+      <p className="mt-10">
+        The system is made up of separate automations, each watching something different. The rest of this page is a case
+        study of one of them, from spotting a change to placing the order. In 29 measured races against other bots from Aug - Oct 2026, it
+        traded first in 24. The markets and strategy are left out on purpose.
+      </p>
+
       <Section title="How it fits together">
         <figure>
-          <Box title="Live sources">Polled at about 68 requests a second across several sites</Box>
+          <Box title="Live source">Checked many times a second by two servers, each on its own</Box>
           <Arrow label="a change appears" />
           <div className="grid gap-3 sm:grid-cols-2">
-            <Box title="Server near the source">
-              Go reads the change and fires. Python sizes orders ahead of time and keeps the books.
-            </Box>
-            <Box title="Server near the exchange">
-              Gets a signed message from the first server and sends the same orders, about 2 ms from the exchange.
-            </Box>
+            <Box title="Reader near the source">Sees the change sooner, but its order has farther to travel.</Box>
+            <Box title="Reader near the exchange">Sees the change later, but its order gets there almost immediately.</Box>
           </div>
-          <Arrow label="both send the same order IDs" />
-          <Box title="Exchange">Accepts the first copy of each order and refuses the second</Box>
+          <Arrow label="both send the same order" />
+          <Box title="Exchange">Accepts whichever copy arrives first and refuses the other</Box>
           <figcaption className="mt-3 text-sm text-muted">
-            Moving execution beside the exchange cut the one-way trip from about 27 ms to 2 ms.
+            The two routes take almost the same total time, so small network delays decide which one wins.
           </figcaption>
         </figure>
       </Section>
 
       <Section title="Sending every order twice, on purpose">
         <p>
-          I wanted two servers so that one could fail, or simply be slower that day, without losing the trade. The risk
-          is obvious: two servers can also buy twice.
+          Network speed isn&apos;t steady. The same trip can take a little longer from one moment to the next, which is
+          called jitter, and in a race this close that can lose the trade. With two readers, a slow moment on one
+          doesn&apos;t matter if the other is on time. It also means one can fail without stopping the system.
         </p>
         <p>
-          Instead of having them agree on who goes first, which costs a network round trip, both derive the same order ID
-          from the same event. The exchange refuses an ID it has already seen, so whichever copy arrives first runs and
-          the other gets a conflict back. I tested that against the live exchange before relying on it.
+          The risk is obvious: two servers can also buy twice. Having them agree on who goes first would cost a network
+          round trip, so instead both work out the same order ID from the same change. The exchange refuses an ID it has
+          already seen, so the first copy runs and the other is turned away. I tested that against the live exchange
+          before relying on it.
         </p>
         <p>
-          It has a limit. The exchange only remembers an ID for so long, so this protects against two copies racing, not
-          against a server that restarts much later with old state. That case needs its own checks on startup.
+          It has a limit. The exchange only remembers an ID for so long. When I tested it, a reused ID was still refused 10
+          minutes later and accepted 60 minutes later. So this protects against two copies racing, not against a server that
+          restarts much later with old state. That case needs its own checks on startup.
         </p>
       </Section>
 
@@ -122,8 +126,8 @@ export default function TradingSystem() {
         </p>
         <ul className="list-disc space-y-1 pl-5 marker:text-muted">
           <li>
-            <strong className="font-semibold">Warm connections.</strong>{" "}The first call of a process took about 948 ms
-            and a warm one about 65 ms, so a pool of open connections is pinged to keep it ready.
+            <strong className="font-semibold">Connections opened early.</strong>{" "}A new connection to the exchange costs
+            about 150 ms, so 16 stay open and are pinged in turn to keep them ready.
           </li>
           <li>
             <strong className="font-semibold">Decisions made early.</strong>{" "}A background thread works out the orders for
@@ -134,7 +138,19 @@ export default function TradingSystem() {
             <strong className="font-semibold">Signatures made early.</strong>{" "}Each request&apos;s signature covers the
             time, method and path but not the body, so a few signed headers can sit ready for a few seconds.
           </li>
+          <li>
+            <strong className="font-semibold">Replacements lined up early.</strong>{" "}Servers close a connection after a set
+            number of requests. The system counts them and has a new connection ready before the old one runs out.
+          </li>
+          <li>
+            <strong className="font-semibold">Send first, log after.</strong>{" "}Writing the record before the order was
+            costing 15 to 20 ms, so the order now goes out first.
+          </li>
         </ul>
+        <p>
+          In an offline test, deciding early and sending on an open connection cut the time from reading a change to
+          sending the first order from 2.86 ms to 0.56 ms.
+        </p>
       </Section>
 
       <Section title="Moving the hot path to Go">
@@ -171,9 +187,55 @@ export default function TradingSystem() {
         </div>
         <p>
           To trust the rewrite, tests compare Go&apos;s order IDs and request bodies with Python&apos;s, byte for byte.
-          The first Go build also couldn&apos;t trade at all: it refused any connection that left the machine. Live
-          access came later, as a separate, deliberate step. If Go becomes unhealthy, Python takes the reads back.
+          If Go becomes unhealthy, Python takes the reads back.
         </p>
+      </Section>
+
+      <Section title="Risk controls">
+        <p>
+          Speed only matters if the bot is right, and sometimes it isn&apos;t. So the less certain a signal is, the less the
+          bot can spend on it.
+        </p>
+        <ul className="list-disc space-y-2 pl-5 marker:text-muted">
+          <li>
+            <strong className="font-semibold">Price and size scale with certainty.</strong>{" "}
+            The earliest signal can buy only a small amount, at prices that leave room for being wrong. Full
+            size comes only after a second source confirms the change, and even then each order is capped.
+          </li>
+          <li>
+            <strong className="font-semibold">I chose a cap over more profit.</strong>{" "}
+            Larger orders would have made more, but the worst false trigger would have cost far more than
+            the extra profit.
+          </li>
+          <li>
+            <strong className="font-semibold">It stops when the rules change.</strong>{" "}
+            Before trading new markets, the bot compares their rules with the previous ones, allowing only
+            dates and thresholds to change. Any other difference stops trading and shows the change. The exchange has
+            reworded the rules more than once. Each time, the bot stopped and waited for me.
+          </li>
+          <li>
+            <strong className="font-semibold">Restarting needs a person.</strong>{" "}
+            Trading is switched on by a file that the bot deletes when it stops itself, so a crash or
+            restart can&apos;t quietly resume trading.
+          </li>
+          <li>
+            <strong className="font-semibold">Undercounting is safe; overcounting isn&apos;t.</strong>{" "}
+            If a counted item disappears from the source, the bot lowers its count and cancels bids that
+            relied on it. A brief glitch once cancelled a resting order this way. The fills it missed were
+            small, a price I&apos;d pay again.
+          </li>
+          <li>
+            <strong className="font-semibold">It only counts its own trades.</strong>{" "}
+            The bot recognizes its own orders by their IDs and ignores everything else on the account. An
+            earlier version read the whole account&apos;s position, which could make it skip a buy or buy
+            again.
+          </li>
+          <li>
+            <strong className="font-semibold">One copy at a time, and signed signals.</strong>{" "}
+            On each server, a lock stops a second copy from starting. Messages from the reader to the trader are signed, so a forged one
+            can&apos;t trigger a trade.
+          </li>
+        </ul>
       </Section>
 
       <Section title="What went wrong">
@@ -184,18 +246,17 @@ export default function TradingSystem() {
           immediately, and one failed ping triggers a check of the whole idle pool.
         </p>
         <p>
-          <strong className="font-semibold">Restarting automatically was the wrong default.</strong>{" "}The service was set
-          to restart whenever it stopped. In review I realized that included the times it had stopped itself for safety,
-          and a restart would have reset the order limit and carried on. Now a crash restarts it, but a deliberate halt
-          stays down until I start it again, even after a reboot.
+          <strong className="font-semibold">One in five test orders was about 100 ms late.</strong>{" "}Nothing in my code
+          explained it, so I captured the network traffic. My requests were leaving on time. The delay was past my server, at
+          the content delivery network in front of the exchange, which sometimes had to open a new connection of its own.
+          Keeping my side warm couldn&apos;t fix that. I switched to an address that reaches the exchange directly, and the
+          slow orders went away.
         </p>
-      </Section>
-
-      <Section title="Listening to live audio">
         <p>
-          A separate pipeline does the same for speech. The first version ran Whisper locally. Later ones stream audio
-          over WebSockets to a transcription service and match keywords as the words arrive, taking about 1.5 seconds
-          from audio to order.
+          <strong className="font-semibold">Some connections were slow for life.</strong>{" "}From one location, identical
+          connections to the source took either 34 ms or 89 ms per read, and each one stayed that way until it closed. They
+          were being sent down different network routes. Now each connection is timed as it opens, and a slow one is
+          replaced right away.
         </p>
       </Section>
 
