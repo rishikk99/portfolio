@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "build:resume": "node scripts/build-resume.mjs",
+    "db:migrate": "wrangler d1 migrations apply rishikk-site --remote",
+    "form:reopen": "wrangler d1 execute rishikk-site --remote --command \"DELETE FROM lockouts\"",
     "typecheck:worker": "tsc -p worker",
     "deploy": "next build && wrangler deploy",
     "preview": "next build && wrangler dev"

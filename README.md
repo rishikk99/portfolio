@@ -29,3 +29,9 @@ npm run dev     # http://localhost:3000
 npm run lint
 npm run build
 ```
+
+## Contact form limits
+
+More than 3 messages in any 5 minutes closes the form for everybody. The first two times in 24 hours it reopens after 5 minutes; the third time it stays closed until you run `npm run form:reopen`. You get an email each time it closes. The numbers are at the top of `worker/index.ts`.
+
+Every attempt is saved in the `attempts` table with its connection details, and refused messages are kept there too (up to 1,000 attempts a day). Run `npm run db:migrate` before deploying a change to `migrations/`.
