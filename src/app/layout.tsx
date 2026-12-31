@@ -9,17 +9,17 @@ const jbmono = JetBrains_Mono({ variable: "--font-jbmono", subsets: ["latin"], d
 export const metadata: Metadata = {
   // metadataBase makes social-share URLs absolute; skipped until site.url is set.
   ...(site.url ? { metadataBase: new URL(site.url) } : {}),
-  title: `${site.name} — ${site.role}`,
+  title: `${site.name} | ${site.role}`,
   description: site.intro,
   openGraph: {
-    title: `${site.name} — ${site.role}`,
+    title: `${site.name} | ${site.role}`,
     description: site.tagline,
     siteName: site.name,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — ${site.role}`,
+    title: `${site.name} | ${site.role}`,
     description: site.tagline,
   },
 };
