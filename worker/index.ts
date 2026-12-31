@@ -42,6 +42,9 @@ const IMAGES = new Set(["/icon", "/apple-icon", "/opengraph-image"]);
 // it. Set to true at launch.
 const LAUNCHED = true;
 
+// Never listed in search results, but anyone with the link can open them.
+const UNLISTED = new Set(["/resume.pdf"]);
+
 const TIME_ZONE = "America/Chicago";
 
 export default {
@@ -58,7 +61,7 @@ export default {
       return handleContact(request, env);
     }
     const response = await env.ASSETS.fetch(request);
-    const headers = LAUNCHED ? new Headers(response.headers) : noindex(response.headers);
+    const headers = LAUNCHED && !UNLISTED.has(url.pathname) ? new Headers(response.headers) : noindex(response.headers);
     if (IMAGES.has(url.pathname) && response.ok) headers.set("Content-Type", "image/png");
     return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
   },
