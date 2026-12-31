@@ -26,8 +26,7 @@ export const metadata: Metadata = {
 
 // Resolve the theme before first paint (saved choice, else the system setting)
 // so there's no flash of the wrong one.
-// ?palette= and ?theme= are for the /colors comparison page only; remove with it.
-const themeScript = `(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.get('palette'))d.dataset.palette=q.get('palette');var t=q.get('theme')||localStorage.getItem('theme');d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}})();`;
+const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

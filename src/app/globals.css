@@ -21,29 +21,6 @@
   color-scheme: light;
 }
 
-/* ---------------------------------------------------------------------------
-   Text color palettes under comparison (light mode only for now; the
-   background stays). Preview them at /colors. Once one is picked, it replaces
-   these and they go.
-     --heading  section labels      --title  project and company names
-     --link     links in text       --link-underline
---------------------------------------------------------------------------- */
-:root[data-palette="rust"][data-theme="light"] {
-  --heading: #c2410c; --title: #c2410c; --link: #9a3412; --link-underline: #e8b49b;
-}
-:root[data-palette="navy"][data-theme="light"] {
-  --heading: #c2410c; --title: #1e3a8a; --link: #1e40af; --link-underline: #a9bde9;
-}
-:root[data-palette="forest"][data-theme="light"] {
-  --heading: #2f6b47; --title: #2f6b47; --link: #2f6b47; --link-underline: #a7c2ad;
-}
-:root[data-palette="teal"][data-theme="light"] {
-  --heading: #0f766e; --title: #0f766e; --link: #c2410c; --link-underline: #f0b8a0;
-}
-:root[data-palette="blue"][data-theme="light"] {
-  --heading: #2f5bd3; --title: #1c1b19; --link: #2f5bd3; --link-underline: #a9bde9;
-}
-
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --background: #161513;
@@ -107,14 +84,9 @@ body {
   color: var(--background);
 }
 
-/* Project and company names. */
-.text-title {
-  color: var(--title, inherit);
-}
-
 /* Links in running text: a quiet underline that darkens on hover. */
 .text-link {
-  color: var(--link, inherit);
+  color: inherit;
   text-decoration: underline;
   text-decoration-color: var(--link-underline);
   text-underline-offset: 3px;

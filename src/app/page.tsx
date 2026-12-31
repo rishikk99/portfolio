@@ -68,7 +68,7 @@ export default function Home() {
           <div className="space-y-12">
             {site.work.map((w) => (
               <article key={w.name}>
-                <h3 className="text-title text-xl font-semibold">
+                <h3 className="text-xl font-semibold">
                   {w.href ? (
                     <Link className="text-link" href={w.href}>{w.name}</Link>
                   ) : (
@@ -98,7 +98,7 @@ export default function Home() {
           <div className="space-y-9">
             {site.experience.map((job) => (
               <article key={job.company}>
-                <h3 className="text-title font-semibold">{job.company}</h3>
+                <h3 className="font-semibold">{job.company}</h3>
                 <ol className={job.roles.length > 1 ? "mt-2 space-y-4 border-l pl-4" : "mt-1"}>
                   {job.roles.map((r) => (
                     <li key={r.title}>
@@ -116,7 +116,7 @@ export default function Home() {
         </Section>
 
         <Section id="education" title="Education">
-          <p className="text-title font-semibold">{site.education.school}</p>
+          <p className="font-semibold">{site.education.school}</p>
           <ol className="mt-2 space-y-4 border-l pl-4">
             {site.education.degrees.map((d) => (
               <li key={d.name}>
