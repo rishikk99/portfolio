@@ -40,7 +40,7 @@ const IMAGES = new Set(["/icon", "/apple-icon", "/opengraph-image"]);
 
 // Until the site is finished: every response asks search engines not to index
 // it. Set to true at launch.
-const LAUNCHED = false;
+const LAUNCHED = true;
 
 const TIME_ZONE = "America/Chicago";
 
